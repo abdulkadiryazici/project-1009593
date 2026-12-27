@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Library Lending System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">Library Lending System</a>
+    {% if session.get('user_id') %}
+    <nav aria-label="Main navigation">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('books') }}">Books</a>
+        <a href="{{ url_for('members') }}">Members</a>
+        <a href="{{ url_for('loans') }}">Loans</a>
+        <a href="{{ url_for('overdue') }}">Overdue</a>
+        <a href="{{ url_for('penalties') }}">Fees</a>
+        <a class="profile-link" href="{{ url_for('profile') }}">Profile</a>
+        <form class="logout-form" method="post" action="{{ url_for('logout') }}"><button class="link-button" type="submit">Log out</button></form>
+    </nav>
+    {% endif %}
+</header>
+<main class="page-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<p class="message {{ category }}">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

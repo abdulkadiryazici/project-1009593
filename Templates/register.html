@@ -1,0 +1,8 @@
+{% extends "layout.html" %}{% block title %}Register | Library{% endblock %}
+{% block content %}<section class="panel narrow"><h1>Create an account</h1>
+<form method="post">
+    <label>Username<input name="username" required maxlength="40" autocomplete="username"></label>
+    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button type="submit">Register</button>
+</form><p>Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p></section>{% endblock %}
