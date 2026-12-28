@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard | Library{% endblock %}
+
+{% block content %}
+<h1>Library dashboard</h1>
+<p>Welcome, {{ session.get('username') }}.</p>
+
+<section class="cards" aria-label="Library totals">
+    <article class="panel"><h2>Books</h2><p class="count">{{ book_count }}</p></article>
+    <article class="panel"><h2>Members</h2><p class="count">{{ member_count }}</p></article>
+    <article class="panel"><h2>Loans</h2><p class="count">{{ loan_count }}</p></article>
+    <article class="panel"><h2>Overdue</h2><p class="count">{{ overdue_count }}</p></article>
+</section>
+
+<section class="chart-grid" aria-label="Loan charts">
+    <article class="panel chart-panel">
+        <h2>Monthly loans</h2>
+        {% if chart_values %}
+        <canvas id="monthly-loans-chart"
+                data-labels='{{ chart_labels|tojson }}'
+                data-values='{{ chart_values|tojson }}'
+                aria-label="Bar chart showing monthly loans" role="img"></canvas>
+        {% else %}
+        <p>Loan activity will appear here after you record loans.</p>
+        {% endif %}
+    </article>
+    <article class="panel chart-panel">
+        <h2>Loan status</h2>
+        <canvas id="loan-status-chart"
+                data-active="{{ active_loans }}"
+                data-returned="{{ returned_loans }}"
+                aria-label="Donut chart comparing active and returned loans" role="img"></canvas>
+        <p class="chart-legend"><span class="legend-active">Active</span><span class="legend-returned">Returned</span></p>
+    </article>
+</section>
+
+<p><a class="button-link" href="{{ url_for('books') }}">Manage books</a></p>
+{% endblock %}

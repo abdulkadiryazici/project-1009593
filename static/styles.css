@@ -1,0 +1,275 @@
+/* Set the shared font, text colour, and page background.
+   Ortak yazı tipini, metin rengini ve sayfa arka planını belirler. */
+:root {
+    font-family: Arial, sans-serif;
+    color: #24313b;
+    background: #f4f6f8;
+}
+
+/* Make element widths include padding and borders.
+   Öğe genişliklerine iç boşluğu ve kenarlıkları da dahil eder. */
+* {
+    box-sizing: border-box;
+}
+
+/* Remove the browser's default page margin.
+   Tarayıcının varsayılan sayfa boşluğunu kaldırır. */
+body {
+    margin: 0;
+}
+
+/* Keep links readable on the light page background.
+   Açık renkli sayfa arka planında bağlantıları okunur tutar. */
+a {
+    color: #176b87;
+}
+
+/* Arrange the title and navigation across the top of the page.
+   Başlığı ve gezinme menüsünü sayfanın üst kısmında yan yana dizer. */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 4vw;
+    background: #173b57;
+    color: white;
+}
+
+/* Use light text for links in the dark header.
+   Koyu başlık bölümündeki bağlantılarda açık renkli yazı kullanır. */
+.brand,
+nav a,
+.link-button {
+    color: white;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 1.2rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Place navigation links in a row and allow them to wrap.
+   Menü bağlantılarını yan yana dizer ve dar alanda alt satıra geçirir. */
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .9rem;
+}
+
+.profile-link {
+    margin-left: .3rem;
+    font-weight: bold;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+/* Make the logout form button look like a regular navigation link.
+   Çıkış formu düğmesini normal bir menü bağlantısı gibi gösterir. */
+.link-button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Keep page content centred and readable on wide screens.
+   Geniş ekranlarda içerikleri ortalar ve okunabilir genişlikte tutar. */
+.page-content {
+    width: min(1000px, 92%);
+    margin: 2rem auto;
+}
+
+/* Give forms and record cards a simple shared surface.
+   Formlara ve kayıt kartlarına ortak, sade bir görünüm verir. */
+.panel {
+    padding: 1.2rem;
+    margin: 1rem 0;
+    border: 1px solid #d8e0e6;
+    border-radius: 10px;
+    background: white;
+}
+
+.narrow {
+    max-width: 480px;
+    margin: 2rem auto;
+}
+
+/* Keep labels above their form controls.
+   Etiketleri form alanlarının üstünde gösterir. */
+label {
+    display: block;
+    margin: .8rem 0;
+    font-weight: 600;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: .35rem;
+    padding: .65rem;
+    border: 1px solid #aab7c1;
+    border-radius: 5px;
+    font: inherit;
+}
+
+/* Give buttons a consistent appearance and pointer behaviour.
+   Düğmelere tutarlı görünüm ve tıklama imleci verir. */
+button,
+.button-link {
+    display: inline-block;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: 5px;
+    background: #176b87;
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button-link:hover {
+    background: #10536b;
+}
+
+.danger {
+    background: #9d3434;
+}
+
+/* Lay out dashboard totals in columns that can wrap on smaller screens.
+   Dashboard sayılarını küçük ekranlarda alt satıra geçebilen sütunlarda dizer. */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: .8rem;
+}
+
+/* Place the two charts side by side when space allows.
+   Alan yeterliyse iki grafiği yan yana yerleştirir. */
+.chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: .8rem;
+}
+
+/* Set the chart drawing area size; JavaScript fills the canvas.
+   Grafik çizim alanının boyutunu ayarlar; canvas'ı JavaScript doldurur. */
+.chart-panel canvas {
+    display: block;
+    width: 100%;
+    height: 250px;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    color: #514c45;
+}
+
+.chart-legend span::before {
+    content: "";
+    display: inline-block;
+    width: .7rem;
+    height: .7rem;
+    margin-right: .4rem;
+    border-radius: 50%;
+}
+
+/* Use warm chart colours instead of blue.
+   Grafiklerde mavi yerine sıcak renkler kullanır. */
+.legend-active::before {
+    background: #d9784d;
+}
+
+.legend-returned::before {
+    background: #718b5b;
+}
+
+.count {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: .4rem 0 0;
+}
+
+/* Arrange form fields in columns when there is enough room.
+   Yeterli alan olduğunda form alanlarını sütunlara dizer. */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .5rem 1rem;
+    align-items: end;
+}
+
+.book-cover {
+    width: 72px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #eee8df;
+}
+
+.form-grid label {
+    margin: .4rem 0;
+}
+
+/* Make status messages easy to distinguish.
+   Durum mesajlarının kolay ayırt edilmesini sağlar. */
+.message {
+    padding: .8rem;
+    border-radius: 5px;
+    background: #e9eef2;
+}
+
+.message.error {
+    background: #ffe7e7;
+    color: #8c1e1e;
+}
+
+.message.success {
+    background: #e3f5e8;
+    color: #1b6330;
+}
+
+.search-form {
+    display: flex;
+    align-items: end;
+    gap: .8rem;
+}
+
+.search-form label {
+    flex: 1;
+}
+
+/* Stack navigation, forms, and charts on narrow screens.
+   Dar ekranlarda menüyü, formları ve grafikleri alt alta dizer. */
+@media (max-width: 650px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav {
+        gap: .65rem;
+    }
+
+    .page-content {
+        margin: 1rem auto;
+    }
+
+    .search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
