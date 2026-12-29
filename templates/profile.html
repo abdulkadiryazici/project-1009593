@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Profile | Library{% endblock %}
+{% block content %}
+<section class="panel narrow">
+    <h1>Your profile</h1>
+    <p>Update the account details used by this library.</p>
+    <form method="post">
+        <label>Username
+            <input name="username" value="{{ user.username }}" required maxlength="40" autocomplete="username">
+        </label>
+        <label>Email
+            <input name="email" type="email" value="{{ user.email }}" required maxlength="120" autocomplete="email">
+        </label>
+        <button type="submit">Save profile</button>
+    </form>
+</section>
+{% endblock %}

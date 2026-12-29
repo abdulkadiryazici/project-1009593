@@ -1,0 +1,4 @@
+{% extends "layout.html" %}{% block title %}Search | Library{% endblock %}
+{% block content %}<h1>Search results</h1><p>Search: “{{ term }}”</p>
+{% for book in books %}<article class="panel">{% if book.cover_image %}<img class="book-cover" src="{{ url_for('static', filename='images/' ~ book.cover_image) }}" alt="Cover of {{ book.title }}">{% endif %}<strong>{{ book.title }}</strong><p>by {{ book.author }}</p></article>{% else %}<p>No matching books found.</p>{% endfor %}
+<p><a href="{{ url_for('books') }}">Back to books</a></p>{% endblock %}

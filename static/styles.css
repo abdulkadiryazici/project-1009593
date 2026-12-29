@@ -273,3 +273,19 @@ button:hover,
         grid-template-columns: 1fr;
     }
 }
+
+.overdue-card {
+    border-left: 5px solid #a13232;
+    background: #fff5f3;
+}
+
+.overdue-badge {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: .2rem .55rem;
+    border-radius: 4px;
+    background: #ffe0dc;
+    color: #812323;
+    font-weight: bold;
+}
+

@@ -1,0 +1,7 @@
+{% extends "layout.html" %}{% block title %}Members | Library{% endblock %}
+{% block content %}<h1>Members</h1><section class="panel"><h2>Add a member</h2>
+<form method="post" class="form-grid"><label>Name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone" maxlength="40"></label><button>Add member</button></form></section>
+{% for member in members %}<article class="panel"><form method="post" action="{{ url_for('edit_member', member_id=member.id) }}" class="form-grid">
+<label>Name<input name="name" value="{{ member.name }}" required></label><label>Email<input name="email" value="{{ member.email or '' }}"></label><label>Phone<input name="phone" value="{{ member.phone or '' }}"></label><button>Update</button></form>
+<form method="post" action="{{ url_for('delete_member', member_id=member.id) }}" data-confirm="Delete this member?"><button class="danger">Delete</button></form></article>
+{% else %}<p>No members have been added yet.</p>{% endfor %}{% endblock %}

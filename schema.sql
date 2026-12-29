@@ -1,9 +1,7 @@
--- Enable relationship checks for this SQLite connection.
--- Bu SQLite bağlantısında tablo ilişkilerinin denetlenmesini açar.
 PRAGMA foreign_keys = ON;
 
--- Store registered users and password hashes.
--- Kayıtlı kullanıcıları ve parola özetlerini saklar.
+-- Store registered accounts and password hashes.
+-- Kayıtlı hesapları ve parola özetlerini saklar.
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
@@ -11,8 +9,8 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL
 );
 
--- Store the books in the library.
--- Kütüphanedeki kitapları saklar.
+-- Store the library collection and optional cover filename.
+-- Kütüphane koleksiyonunu ve isteğe bağlı kapak dosyası adını saklar.
 CREATE TABLE IF NOT EXISTS books (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -24,8 +22,8 @@ CREATE TABLE IF NOT EXISTS books (
     cover_image TEXT
 );
 
--- Store library members and the user who manages each member.
--- Kütüphane üyelerini ve her üyeyi yöneten kullanıcıyı saklar.
+-- Link each member to the account that manages them.
+-- Her üyeyi onu yöneten kullanıcı hesabına bağlar.
 CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
@@ -35,8 +33,8 @@ CREATE TABLE IF NOT EXISTS members (
     FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
--- Store book loans; return_date stays empty until a book is returned.
--- Ödünç kitapları saklar; kitap iade edilene kadar return_date boş kalır.
+-- Connect a borrowed book to a member and its dates.
+-- Ödünç kitabı üyeye ve ödünç/iade tarihlerine bağlar.
 CREATE TABLE IF NOT EXISTS loans (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     book_id INTEGER NOT NULL,
@@ -48,8 +46,8 @@ CREATE TABLE IF NOT EXISTS loans (
     FOREIGN KEY (member_id) REFERENCES members (id)
 );
 
--- Store late fees and whether each fee has been paid.
--- Gecikme ücretini ve ücretin ödenip ödenmediğini saklar.
+-- Record a late fee and its payment status.
+-- Gecikme ücretini ve ödeme durumunu kaydeder.
 CREATE TABLE IF NOT EXISTS penalties (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     loan_id INTEGER NOT NULL,

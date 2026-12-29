@@ -28,7 +28,7 @@ app = Flask(__name__)
 # Gizli anahtarı ortam değişkeninden alır; yoksa geçici bir yerel anahtar üretir.
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
-# Set the fee charged for each overdue day.
+# Charge 1 EUR for each overdue day.
 # Her gecikme günü için alınacak ücreti belirler.
 LATE_FEE_PER_DAY = 1.0
 
@@ -591,7 +591,7 @@ def return_loan(loan_id):
                     "VALUES (?, ?, 'unpaid')",
                     (loan_id, fee),
                 )
-                flash(f"Book returned. Late fee: {fee:.2f}.", "success")
+                flash(f"Book returned. Late fee: {fee:.2f} EUR.", "success")
             else:
                 flash("Book returned on time.", "success")
 

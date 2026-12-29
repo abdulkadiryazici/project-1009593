@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Late fees | Library{% endblock %}
+
+{% block content %}
+<h1>Late fees</h1>
+
+<section>
+    <h2>Accruing fees</h2>
+    <p>These amounts are estimates for books that have not been returned yet. The final fee is saved when a book is returned.</p>
+    {% for fee in accruing_fees %}
+    <article class="panel">
+        <strong>{{ fee.title }}</strong>
+        <p>Member: {{ fee.name }}</p>
+        <p>Due {{ fee.due_date }}; {{ fee.days_overdue }} days overdue.</p>
+        <p>Accrued fee: {{ '%.2f'|format(fee.amount) }} EUR at {{ '%.2f'|format(fee_per_day) }} EUR per day.</p>
+    </article>
+    {% else %}
+    <p>No fees are currently accruing.</p>
+    {% endfor %}
+</section>
+
+<section>
+    <h2>Recorded fees</h2>
+    {% for fee in penalties %}
+    <article class="panel">
+        <strong>{{ fee.title }}</strong>
+        <p>Member: {{ fee.name }}</p>
+        <p>Fee: {{ '%.2f'|format(fee.amount) }} EUR; Status: {{ fee.payment_status }}</p>
+        {% if fee.payment_status == 'unpaid' %}
+        <form method="post" action="{{ url_for('pay_penalty', penalty_id=fee.id) }}">
+            <button type="submit">Mark as paid</button>
+        </form>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>No fees have been finalized yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

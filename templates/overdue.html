@@ -1,0 +1,5 @@
+{% extends "layout.html" %}{% block title %}Overdue books | Library{% endblock %}
+{% block content %}<h1>Overdue books</h1>
+{% for loan in loans %}<article class="panel overdue-card"><strong>{{ loan.title }}</strong><span class="overdue-badge">Overdue</span><p>Borrowed by {{ loan.name }}</p><p>Due {{ loan.due_date }}, {{ loan.days_overdue }} days overdue.</p><p>Accrued late fee: {{ '%.2f'|format(loan.late_fee) }} EUR ({{ '%.2f'|format(fee_per_day) }} EUR per day)</p></article>
+{% else %}<p>There are no overdue books.</p>{% endfor %}{% endblock %}
+
