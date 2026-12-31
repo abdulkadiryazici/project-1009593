@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+<rect width="300" height="420" fill="#305759"/>
+<rect x="13" y="13" width="274" height="394" rx="3" fill="none" stroke="#e6ba80" stroke-width="2"/>
+<path d="M40 200 Q95 170 150 200 T260 200 M40 220 Q95 190 150 220 T260 220" fill="none" stroke="#e6ba80" stroke-width="5"/><path d="M150 105 V180 H205 Z M142 118 L95 180 H142 Z" fill="#e6ba80"/>
+<path d="M65 270 H235" stroke="#e6ba80" stroke-width="2"/>
+<g fill="#e6ba80" text-anchor="middle" font-family="Georgia,serif">
+<text x="150" y="302" font-size="21">Beyond the</text>
+<text x="150" y="330" font-size="21">Harbor</text>
+<text x="150" y="377" font-size="15">Evan Brooks</text>
+</g></svg>

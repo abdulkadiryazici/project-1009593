@@ -289,3 +289,12 @@ button:hover,
     font-weight: bold;
 }
 
+
+/* Show book covers clearly. / Kitap kapaklarını belirgin gösterir. */
+.book-cover {
+    width: 120px;
+    height: 170px;
+    object-fit: cover;
+    margin: 0 0 1rem;
+    border-radius: 6px;
+}

@@ -1,12 +1,13 @@
 import os
 import secrets
+from uuid import uuid4
+from pathlib import Path
 import sqlite3
 from contextlib import closing
 from datetime import date
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
-from werkzeug.utils import secure_filename
 
 from db import get_db_connection
 from helpers import (
@@ -224,6 +225,29 @@ def dashboard():
     )
 
 
+
+# Save a selected cover and return its filename.
+# Seçilen kapağı kaydeder ve dosya adını döndürür.
+def save_book_cover(upload):
+    """Save an optional book cover. / İsteğe bağlı kitap kapağını kaydeder."""
+    if not upload or not upload.filename:
+        return None
+
+    extension = Path(upload.filename).suffix.lower()
+    if extension not in {".jpg", ".jpeg", ".png", ".webp"}:
+        raise ValueError("Choose a JPG, PNG or WebP image.")
+
+    image_data = upload.read(5 * 1024 * 1024 + 1)
+    if not image_data or len(image_data) > 5 * 1024 * 1024:
+        raise ValueError("Choose a non-empty image smaller than 5 MB.")
+
+    image_folder = Path(app.static_folder) / "images"
+    image_folder.mkdir(parents=True, exist_ok=True)
+    filename = uuid4().hex + extension
+    (image_folder / filename).write_bytes(image_data)
+    return filename
+
+
 @app.route("/books", methods=["GET", "POST"])
 @login_required
 def books():
@@ -238,7 +262,7 @@ def books():
         publisher = request.form.get("publisher", "").strip()
         genre = request.form.get("genre", "").strip()
         summary = request.form.get("summary", "").strip()
-        cover_image = secure_filename(request.form.get("cover_image", "").strip()) or None
+        cover_image = None
         pages_text = request.form.get("pages", "").strip()
 
         if missing_fields({"title": title, "author": author}):
@@ -249,6 +273,12 @@ def books():
             flash("Pages must be a positive whole number.", "error")
         else:
             pages = int(pages_text) if pages_text else None
+
+            try:
+                cover_image = save_book_cover(request.files.get("cover_image"))
+            except ValueError as error:
+                flash(str(error), "error")
+                return redirect(url_for("books"))
 
             # Save the book using a parameterized SQL query.
             # Kitabı parametreli SQL sorgusuyla kaydeder.
@@ -291,17 +321,24 @@ def edit_book(book_id):
     """
     title = request.form.get("title", "").strip()
     author = request.form.get("author", "").strip()
-    cover_image = secure_filename(request.form.get("cover_image", "").strip()) or None
-
+    cover_image = None
     if missing_fields({"title": title, "author": author}):
         flash("Title and author are required.", "error")
     else:
+        # Keep the old cover when no new image is selected.
+        # Yeni fotoğraf seçilmediyse eski kapağı korur.
+        try:
+            cover_image = save_book_cover(request.files.get("cover_image"))
+        except ValueError as error:
+            flash(str(error), "error")
+            return redirect(url_for("books"))
+
         # Update only the book with the matching ID.
         # Yalnızca eşleşen kimlikteki kitabı günceller.
         with closing(get_db_connection()) as connection:
             connection.execute(
                 "UPDATE books "
-                "SET title = ?, author = ?, publisher = ?, genre = ?, summary = ?, cover_image = ? "
+                "SET title = ?, author = ?, publisher = ?, genre = ?, summary = ?, cover_image = COALESCE(?, cover_image) "
                 "WHERE id = ?",
                 (
                     title,

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+<rect width="300" height="420" fill="#483859"/>
+<rect x="13" y="13" width="274" height="394" rx="3" fill="none" stroke="#d9b8df" stroke-width="2"/>
+<path d="M75 220 Q150 120 225 220 Z" fill="none" stroke="#d9b8df" stroke-width="5"/><circle cx="205" cy="113" r="16" fill="#d9b8df"/><path d="M105 110 v22 m-11 -11 h22 M154 83 v18 m-9 -9 h18" stroke="#d9b8df" stroke-width="4"/>
+<path d="M65 270 H235" stroke="#d9b8df" stroke-width="2"/>
+<g fill="#d9b8df" text-anchor="middle" font-family="Georgia,serif">
+<text x="150" y="302" font-size="21">The Quiet</text>
+<text x="150" y="330" font-size="21">Observatory</text>
+<text x="150" y="377" font-size="15">Nora Vale</text>
+</g></svg>

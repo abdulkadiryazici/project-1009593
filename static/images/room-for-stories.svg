@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+<rect width="300" height="420" fill="#754731"/>
+<rect x="13" y="13" width="274" height="394" rx="3" fill="none" stroke="#eac89c" stroke-width="2"/>
+<path d="M70 210 V135 Q110 115 150 145 Q190 115 230 135 V210 Q190 190 150 220 Q110 190 70 210 Z M150 145 V220" fill="none" stroke="#eac89c" stroke-width="5"/><path d="M85 155 Q110 142 135 160 M165 160 Q190 142 215 155" fill="none" stroke="#eac89c" stroke-width="3"/>
+<path d="M65 270 H235" stroke="#eac89c" stroke-width="2"/>
+<g fill="#eac89c" text-anchor="middle" font-family="Georgia,serif">
+<text x="150" y="302" font-size="21">A Room</text>
+<text x="150" y="330" font-size="21">for Stories</text>
+<text x="150" y="377" font-size="15">Leyla Arden</text>
+</g></svg>
